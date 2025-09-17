@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Форма gelios</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<form id="contactForm" novalidate>
+		<h2>Отправить заявку</h2>
+		<div class="tooltip">
+			<label for="fullName">ФИО <sup>*</sup></label>
+			<input type="text" id="fullName" name="fullName" placeholder="Иванов Иван Иванович" required minlength="2" />
+			<div class="error-message" id="errorFullName" role="alert" aria-live="polite"></div>
+		</div>
+
+		<div class="tooltip">
+			<label for="phone">Номер телефона <sup>*</sup></label>
+			<input type="text" id="phone" name="phone" placeholder="+7 999 999-99-99" required
+				pattern="^\+7\s\d{3}\s\d{3}-\d{2}-\d{2}$" />
+			<div class="error-message" id="errorPhone" role="alert" aria-live="polite"></div>
+		</div>
+
+		<div class="tooltip">
+			<label for="email">Email <sup>*</sup></label>
+			<input type="email" id="email" name="email" placeholder="example@email.com" required />
+			<div class="error-message" id="errorEmail" role="alert" aria-live="polite"></div>
+		</div>
+
+		<div class="tooltip">
+			<label for="comment">Комментарий</label>
+			<textarea id="comment" name="comment" placeholder="Опишите подробно ваш запрос или проблему"
+				maxlength="1000"></textarea>
+			<div class="error-message" id="errorComment" role="alert" aria-live="polite"></div>
+		</div>
+
+		<div class="tooltip">
+			<label for="category">Категория обращения <sup>*</sup></label>
+			<select id="category" name="category" required>
+				<option value="" disabled selected>Выберите категорию</option>
+				<option value="order">Заказ</option>
+				<option value="consultation">Консультация</option>
+				<option value="support">Техподдержка</option>
+				<option value="other">Другое</option>
+			</select>
+			<div class="error-message" id="errorCategory" role="alert" aria-live="polite"></div>
+		</div>
+
+		<div class="consent-wrap">
+			<div class="consent-row">
+				<input type="checkbox" id="consent" name="consent" required />
+				<label for="consent">
+					<span>Я согласен на обработку</span>
+					<a href="https://gelios.org/privacy" target="_blank" rel="noopener" class="consent-link">персональных
+						данных</a>
+					<sup style="margin-left:4px;">*</sup>
+				</label>
+			</div>
+			<div class="error-message consent-error" id="errorConsent" role="alert" aria-live="polite"></div>
+		</div>
+
+		<button type="submit" id="submitBtn" disabled>Отправить</button>
+
+		<div class="separator"></div>
+		<div class="small-note">
+			* — обязательные для заполнения поля
+		</div>
+	</form>
+
+	<div id="modalSuccess" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+		aria-describedby="modalDesc" aria-hidden="true">
+		<div class="modal-content">
+			<h3 id="modalTitle">Спасибо за заявку!</h3>
+			<p id="modalDesc">Ваша заявка была успешно отправлена. Мы свяжемся с вами в ближайшее время.</p>
+			<button class="close-btn" id="closeModalBtn">Закрыть</button>
+		</div>
+	</div>
+
+	<script src="script.js" defer></script>
+</body>
+
+</html>
